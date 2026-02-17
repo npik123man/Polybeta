@@ -27,7 +27,7 @@ const semver = {
         return _semver.satisfies(version, range);
     }
 };
-const pmlversion = await fetch("https://codeberg.org/api/v1/repos/polytrackmods/PolyModLoader/tags").then(r => r.json()).then(tags => tags[0]?.name ?? "untagged");
+const pmlversion = await fetch("https://api.github.com/repos/npik123man/Polybeta/tags").then(r => r.json()).then(tags => tags[0]?.name ?? "untagged");
 // @ts-ignore
 Object.defineProperty(window, "pmlversion", {
     get() {
@@ -104,7 +104,7 @@ export async function checkForUpdate() {
     console.log("Current game version:", currentGameVersion.join("."));
     console.log("Current build:", currentBuild);
     try {
-        const response = await fetch("https://codeberg.org/api/v1/repos/polytrackmods/PolyModLoader/tags");
+        const response = await fetch("https://api.github.com/repos/npik123man/Polybeta/tags");
         if (!response.ok)
             throw new Error("Failed to fetch tags");
         const tags = await response.json();
@@ -383,7 +383,7 @@ class PolyModLoaderImpl {
                     if (needsUpdate) {
                         alert("You are playing on an outdated version of PolyModLoader.\n" +
                             "Please update your game by downloading the latest version from:\n" +
-                            "https://codeberg.org/polytrackmods/PolyModLoader/releases");
+                            "https://github.com/npik123man/Polybeta/releases");
                     }
                 })
                     .catch((err) => {
@@ -442,7 +442,7 @@ class PolyModLoaderImpl {
         loadingDiv.style.backgroundColor = "#192042";
         loadingDiv.style.transition = "background-color 1s ease-out";
         loadingDiv.style.overflow = "hidden";
-        loadingDiv.innerHTML = `<img src="https://cdn.polymodloader.com/cb/PolyTrackMods/PolyModLoader/0.5.0/images/pmllogo.svg" style="width: calc(100vw * (1000 / 1300)); height: 200px; margin: 30px auto 0 auto" />`;
+        loadingDiv.innerHTML = `<img src="https://raw.githubusercontent.com/npik123man/Polybeta/0.6.0-beta1/images/pmllogo.svg" style="width: calc(100vw * (1000 / 1300)); height: 200px; margin: 30px auto 0 auto" />`;
         const loadingUI = document.createElement("div");
         loadingUI.style.margin = "20px 0 0 0";
         loadingUI.style.padding = "0";
@@ -669,7 +669,7 @@ class PolyModLoaderImpl {
         else {
             __classPrivateFieldSet(this, _PolyModLoaderImpl_polyModUrls, [
                 {
-                    "base": "https://cdn.polymodloader.com/cb/PolyTrackMods/PolyModLoader/pmlcore",
+                    "base": "https://raw.githubusercontent.com/npik123man/Polybeta/pmlcore",
                     "version": "latest",
                     "loaded": true
                 }
@@ -1071,9 +1071,9 @@ _PolyModLoaderImpl_polyVersion = new WeakMap(), _PolyModLoaderImpl_allMods = new
 }, _PolyModLoaderImpl_preInitPML = function _PolyModLoaderImpl_preInitPML() {
     this.registerFuncMixin("nh", MixinType.INSERT, `(0, R.gn)(this, Dc, "f").appendChild(t);`, `
             const text = document.createElement("a");
-            text.href = "https://polymodloader.com";
+            text.href = "https://github.com/npik123man/Polybeta";
             text.target = "_blank";
-            text.textContent = "polymodloader.com - " + e.get("Version") + " " + "${__classPrivateFieldGet(this, _PolyModLoaderImpl_pmlVersion, "f")}";
+            text.textContent = "github.com/npik123man/Polybeta - " + e.get("Version") + " " + "${__classPrivateFieldGet(this, _PolyModLoaderImpl_pmlVersion, "f")}";
             (0, R.gn)(this, Dc, "f").appendChild(text);
         `);
     this.registerClassMixin("Ql.prototype", "joinInvite", MixinType.REPLACEBETWEEN, `mods: [],`, `mods: [],`, `mods: ActivePolyModLoader.getAllMods().filter(m => m.isLoaded).map(m => \`\${m.modID}:\${m.modVersion}\`),`);
